@@ -125,7 +125,7 @@ footer h2{color:var(--vanilla)!important}
 <section class="olive"><div class="in">
   <p class="lbl">[ UM PRESENTE ]</p>
   <p class="big">Vai para longe, para a casa de praia ou vai curtir a própria cidade? Preencha uma vez e deixe a IA fazer a parte chata. Você escolhe a IA, a página monta os pedidos.</p>
-  <div class="stats"><div><b>13</b><span>Prompts prontos para copiar e colar.</span></div><div><b>3</b><span>Tipos de férias: praia, Brasil e fora.</span></div><div><b>0</b><span>Cadastros. Seus dados ficam só no celular.</span></div></div>
+  <div class="stats"><div><b>13</b><span>Prompts prontos para copiar e colar.</span></div><div><b>3</b><span>Tipos de férias: casa de praia, viagem nacional ou internacional.</span></div><div><b>0</b><span>Cadastros. Seus dados ficam só no celular.</span></div></div>
 </div></section>
 
 <section id="roteiro"><div class="in">
@@ -143,18 +143,18 @@ footer h2{color:var(--vanilla)!important}
         <button type="button" class="pill tab" aria-selected="false" data-tipo="intl">Viagem internacional</button>
       </div></div>
     <div><label for="cidade" id="lcidade">Para onde você vai</label><input id="cidade" placeholder="Ex.: Jurerê, Florianópolis" required></div>
-    <div><label for="hotel">Onde você vai ficar <small>(hotel, casa de praia ou a sua casa)</small></label><input id="hotel" placeholder="Ex.: Rua das Gaivotas, 120, Jurerê" required></div>
-    <div><label for="origem">De onde você sai <small>(opcional)</small></label><input id="origem" placeholder="Ex.: Trindade, Florianópolis"></div>
+    <div><label for="hotel">Bairro ou região onde você vai ficar <small>(não precisa do endereço)</small></label><input id="hotel" placeholder="Ex.: Jurerê" required></div>
+    <div><label for="origem">Cidade ou bairro de onde você sai <small>(opcional)</small></label><input id="origem" placeholder="Ex.: Centro de Florianópolis"></div>
     <div class="two">
       <div><label for="ida">Ida</label><input id="ida" type="date"></div>
       <div><label for="volta">Volta</label><input id="volta" type="date"></div>
     </div>
-    <div><label for="quem">Quem vai com você</label><input id="quem" placeholder="Ex.: casal com 2 filhos de 5 e 8 anos"></div>
+    <div><label for="quem">Quem vai com você</label><select id="quem"><option value="casal">Casal</option><option value="criancas">Família com crianças</option><option value="adultos">Família só com adultos</option><option value="amigos">Amigos</option><option value="sozinho">Só eu</option></select></div>
     <div><label for="orc">Orçamento</label>
       <select id="orc"><option value="médio">Nem tanto, nem tão pouco</option><option value="econômico">Econômico</option><option value="alto">Sem economizar</option></select></div>
-    <div><label for="gostos">Gostos e restrições <small>(opcional)</small></label><input id="gostos" placeholder="Ex.: vegetariano, ama frutos do mar, não abre mão de um bom vinho"></div>
+    <div><label for="gostos">Gostos e restrições <small>(opcional)</small></label><input id="gostos" placeholder="Ex.: comida vegetariana, frutos do mar, vinho"></div>
     <button class="go" type="submit">Montar meus prompts</button>
-    <p class="note">Seus dados ficam só neste celular. Nada é enviado para ninguém.</p>
+    <p class="note">Não pedimos nome, endereço nem contato. O que você digita fica só neste celular e não é enviado para ninguém, nem para mim. Você só compartilha com a IA o que decidir colar lá.</p>
   </form>
 </div></section>
 
@@ -240,7 +240,7 @@ footer h2{color:var(--vanilla)!important}
 
 <script>
 (function(){
-var SEG = "\n\nPesquise na internet e cite a fonte de cada informação, com link. Para cada lugar, diga o que eu devo confirmar no Google Maps ou no site oficial antes de ir (horário, preço, se ainda está aberto). Antes de responder, revise tudo o que escreveu e corrija erros de nome, endereço, horário, preço ou distância. Se não tiver certeza de algo, diga que não tem certeza. Termine a resposta com a frase: \"Essas informações foram pesquisadas por uma IA e podem conter erros.\"";
+var SEG = "\n\nPesquise na internet e cite a fonte de cada informação, com link. Para cada lugar, diga o que eu devo confirmar no Google Maps ou no site oficial antes de ir (horário, preço, se ainda está aberto). Antes de responder, revise tudo o que escreveu e corrija erros de nome, endereço, horário, preço ou distância. Se não tiver certeza de algo, diga que não tem certeza.";
 
 function onde(d){var c=d.cidade.split(",")[0].trim().toLowerCase();return (c&&d.hotel.toLowerCase().indexOf(c)>-1)?d.hotel:d.hotel+", em "+d.cidade;}
 function maps(h){return "https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(h)+"&destination=[NOME E ENDEREÇO DO LUGAR]";}
@@ -248,27 +248,27 @@ function maps(h){return "https://www.google.com/maps/dir/?api=1&origin="+encodeU
 // t: lista de tipos em que o prompt aparece (praia, brasil, intl)
 var ALL=["praia","brasil","intl"], NAC=["praia","brasil"];
 var VIAGEM = [
- ["Antes de ir", ["intl"], function(d){return "Vou viajar para "+d.cidade+" "+d.periodo+", "+d.quem+". Sou brasileiro. Me diga o que preciso resolver antes de ir: documentos e visto, validade mínima do passaporte exigida, vacinas exigidas, moeda e a melhor forma de pagar, tipo de tomada, clima esperado nessas datas, feriados locais ou eventos que mudam horários ou lotam a cidade nesse período.";}],
- ["Antes de ir", ["brasil"], function(d){return "Vou viajar para "+d.cidade+" "+d.periodo+", "+d.quem+". Me diga o que preciso saber antes de ir: clima esperado nessas datas, feriados ou eventos que lotam a cidade ou mudam horários, o que precisa ser reservado com antecedência, documentos exigidos para embarque (inclusive de crianças, se houver) e cuidados de segurança para turistas na região.";}],
- ["Chegar sem estresse", ["praia"], function(d){return "Vou "+d.saindo+"para "+onde(d)+", "+d.periodo+". Qual o melhor dia e horário para sair e pegar menos trânsito, considerando fins de semana e feriados de fim de ano? Diga também como costuma ser o trânsito e o estacionamento na região nessa época e se há alguma obra ou bloqueio de via anunciado.";}],
- ["Seu roteiro, dia a dia", ALL, function(d){return "Monte um roteiro dia a dia para "+d.cidade+" "+d.periodo+", para "+d.quem+", orçamento "+d.orc+". Vou ficar em "+d.hotel+". Agrupe os passeios por região para evitar deslocamentos longos, sugira o melhor horário de cada um e marque quais precisam de ingresso ou reserva com antecedência."+d.gostosTxt;}],
- ["Onde comer perto de você", ALL, function(d){return "Vou ficar em "+onde(d)+". Me indique os 3 melhores restaurantes perto daqui para "+d.quem+", orçamento "+d.orc+"."+d.gostosTxt+" Para cada um: tipo de comida, faixa de preço por pessoa, distância e tempo estimado a pé e de carro ou transporte público, se precisa de reserva e como reservar, e um link do Google Maps com a rota saindo daqui neste formato: "+maps(d.hotel);}],
- ["Praias perto de você", ["praia"], function(d){return "Vou ficar em "+onde(d)+", "+d.periodo+", com "+d.quem+". Quais são as 5 melhores praias perto daqui para esse grupo? Para cada uma: condição do mar (se é boa para crianças ou para quem não nada bem), estrutura (salva-vidas, banheiro, quiosques), estacionamento, melhor horário para chegar e se ela aparece como própria para banho no relatório de balneabilidade mais recente do órgão ambiental do estado. Inclua o link do Google Maps com a rota saindo daqui neste formato: "+maps(d.hotel);}],
- ["Mercado e delivery", ["praia"], function(d){return "Vou ficar em "+onde(d)+", "+d.periodo+". Me indique os mercados, padarias, peixarias e farmácias mais próximos, com horário de funcionamento (inclusive no Natal e no Ano-Novo, se cair nas datas), e os aplicativos de delivery de comida e de mercado que atendem esse endereço. Coloque o link do Google Maps de cada lugar.";}],
+ ["Antes de ir", ["intl"], function(d){return "Vou viajar para "+d.cidade+" "+d.periodo+", "+d.quemCom+". Moro no Brasil. Me diga o que preciso resolver antes de ir: documentos e visto, validade mínima do passaporte exigida, vacinas exigidas, moeda e a melhor forma de pagar, tipo de tomada, clima esperado nessas datas, feriados locais ou eventos que mudam horários ou lotam a cidade nesse período.";}],
+ ["Antes de ir", ["brasil"], function(d){return "Vou viajar para "+d.cidade+" "+d.periodo+", "+d.quemCom+". Me diga o que preciso saber antes de ir: clima esperado nessas datas, feriados ou eventos que lotam a cidade ou mudam horários, o que precisa ser reservado com antecedência, documentos exigidos para embarque (inclusive de crianças, se houver) e cuidados de segurança para turistas na região.";}],
+ ["Chegar sem estresse", ["praia"], function(d){return "Vou "+d.saindo+"para a região de "+onde(d)+", "+d.periodo+". Qual o melhor dia e horário para sair e pegar menos trânsito, considerando fins de semana e feriados de fim de ano? Diga também como costuma ser o trânsito e o estacionamento na região nessa época e se há alguma obra ou bloqueio de via anunciado.";}],
+ ["Seu roteiro, dia a dia", ALL, function(d){return "Monte um roteiro dia a dia para "+d.cidade+" "+d.periodo+", para "+d.quem+", orçamento "+d.orc+". Vou ficar na região de "+d.hotel+". Agrupe os passeios por região para evitar deslocamentos longos, sugira o melhor horário de cada um e marque quais precisam de ingresso ou reserva com antecedência."+d.gostosTxt;}],
+ ["Onde comer perto de você", ALL, function(d){return "Vou ficar na região de "+onde(d)+". Me indique os 3 melhores restaurantes perto daqui para "+d.quem+", orçamento "+d.orc+"."+d.gostosTxt+" Para cada um: tipo de comida, faixa de preço por pessoa, distância e tempo estimado a pé e de carro ou transporte público, se precisa de reserva e como reservar, e um link do Google Maps com a rota saindo daqui neste formato: "+maps(d.hotel);}],
+ ["Praias perto de você", ["praia"], function(d){return "Vou ficar na região de "+onde(d)+", "+d.periodo+", "+d.quemCom+". Quais são as 5 melhores praias perto daqui para esse grupo? Para cada uma: condição do mar (se é boa para crianças ou para quem não nada bem), estrutura (salva-vidas, banheiro, quiosques), estacionamento, melhor horário para chegar e se ela aparece como própria para banho no relatório de balneabilidade mais recente do órgão ambiental do estado. Inclua o link do Google Maps com a rota saindo daqui neste formato: "+maps(d.hotel);}],
+ ["Mercado e delivery", ["praia"], function(d){return "Vou ficar na região de "+onde(d)+", "+d.periodo+". Me indique os mercados, padarias, peixarias e farmácias mais próximos, com horário de funcionamento (inclusive no Natal e no Ano-Novo, se cair nas datas), e os aplicativos de delivery de comida e de mercado que atendem esse endereço. Coloque o link do Google Maps de cada lugar.";}],
  ["Um respiro na natureza", ALL, function(d){return "Quais são os 3 melhores lugares de natureza (parques, praias, trilhas, mirantes) em "+d.cidade+" ou num raio de até 2 horas, para "+d.quem+", "+d.periodo+"? Para cada um: como chegar saindo de "+d.hotel+", tempo de deslocamento, custo de entrada, melhor horário, nível de dificuldade e o que levar. Inclua um link do Google Maps com a rota saindo daqui neste formato: "+maps(d.hotel);}],
  ["Compras sem perder tempo", ALL, function(d){return "Quais são os 3 melhores lugares para fazer compras em "+d.cidade+", orçamento "+d.orc+"? Separe por tipo (lembranças e produtos locais, feira ou mercado de rua, shopping ou outlet). Para cada um: o que vale a pena comprar lá, faixa de preço, dias e horários de funcionamento, distância de "+d.hotel+" e um link do Google Maps com a rota neste formato: "+maps(d.hotel)+(d.tipo==="intl"?" Diga também a regra de reembolso de imposto para turistas (tax free), se existir no país, e o limite da cota de compras para voltar ao Brasil.":"");}],
- ["Do aeroporto até onde você vai ficar", ["brasil","intl"], function(d){return "Chego em "+d.cidade+" em "+d.ida+". Compare as formas de ir do aeroporto principal até "+d.hotel+": táxi, aplicativo, transfer e transporte público. Para cada uma: preço estimado, tempo, onde pegar dentro do aeroporto e cuidados com golpes comuns para turistas. Faça o mesmo para a volta em "+d.volta+".";}],
+ ["Do aeroporto até onde você vai ficar", ["brasil","intl"], function(d){return "Chego em "+d.cidade+" em "+d.ida+". Compare as formas de ir do aeroporto principal até a região de "+d.hotel+": táxi, aplicativo, transfer e transporte público. Para cada uma: preço estimado, tempo, onde pegar dentro do aeroporto e cuidados com golpes comuns para turistas. Faça o mesmo para a volta em "+d.volta+".";}],
  ["Se chover", ALL, function(d){return "Se chover em algum dia "+d.periodo+" em "+d.cidade+", quais são as 5 melhores atividades cobertas para "+d.quem+", orçamento "+d.orc+"? Para cada uma: preço, horário, se precisa de ingresso antecipado e distância de "+d.hotel+"."+(d.tipo==="praia"?" Inclua também 3 ideias para fazer dentro de casa com esse grupo.":"");}],
  ["Para se virar no idioma", ["intl"], function(d){return "Vou para "+d.cidade+". Me passe as 20 frases mais úteis no idioma local, com a pronúncia escrita do jeito que um brasileiro lê, para: restaurante (pedir, alergia, conta), transporte, compras, emergência médica e farmácia. Se o idioma for português, me passe as palavras e expressões locais que um brasileiro pode não entender.";}]
 ];
 
 var IMPREV = [
- ["Contatos de emergência", ALL, function(d){return "Vou ficar em "+onde(d)+". Me liste a farmácia 24 horas mais próxima, o hospital com pronto-socorro mais próximo (diga se é público ou particular), os números de emergência"+(d.tipo==="intl"?" do país e o endereço e telefone do consulado brasileiro":" da região")+", com link do Google Maps de cada endereço.";}],
+ ["Contatos de emergência", ALL, function(d){return "Vou ficar na região de "+onde(d)+". Me liste a farmácia 24 horas mais próxima, o hospital com pronto-socorro mais próximo (diga se é público ou particular), os números de emergência"+(d.tipo==="intl"?" do país e o endereço e telefone do consulado brasileiro":" da região")+", com link do Google Maps de cada endereço.";}],
  ["Voo atrasado ou cancelado", ["brasil","intl"], function(d){return "Meu voo [COMPANHIA E NÚMERO DO VOO, SE TIVER] de [ORIGEM] para [DESTINO] foi [ATRASADO / CANCELADO]. Me diga, passo a passo, o que fazer agora no aeroporto, quais são os meus direitos (alimentação, hospedagem, remarcação, reembolso) pelas regras da ANAC, se o voo sai do Brasil, ou pela regra do país e da companhia, se sai de outro lugar, e o que guardar de comprovante.";}],
  ["Mala extraviada", ["brasil","intl"], function(d){return "Minha mala não chegou no voo [COMPANHIA E NÚMERO DO VOO] em "+d.cidade+". Me diga o que fazer antes de sair do aeroporto, qual documento pedir à companhia, os prazos para reclamar, o que posso comprar e ser reembolsado enquanto a mala não chega, e como acionar o seguro-viagem.";}],
  ["Documento perdido ou roubado", ["intl"], function(d){return "Perdi [PASSAPORTE / RG / CARTÃO] em "+d.cidade+". Me diga o passo a passo: boletim de ocorrência local, contato com o consulado brasileiro (endereço, telefone e horário), como tirar documento de emergência para voltar ao Brasil e como bloquear cartões.";}],
  ["Documento ou cartão perdido", NAC, function(d){return "Perdi [RG / CNH / CARTÃO / CELULAR] em "+d.cidade+". Me diga o passo a passo: como fazer o boletim de ocorrência on-line no estado, como bloquear cartões e o chip do celular, e como tirar a segunda via do documento.";}],
- ["Alguém passou mal", ALL, function(d){return "[QUEM, EX.: MEU FILHO DE 5 ANOS] está com [SINTOMAS] em "+d.cidade+". Me diga onde buscar atendimento perto de "+d.hotel+" (farmácia, clínica ou pronto-socorro), como acionar o plano de saúde ou o seguro-viagem"+(d.tipo==="intl"?" e quais palavras usar no idioma local para explicar o problema":"")+". Não faça diagnóstico. Comece a resposta com: \"Se for uma emergência, ligue agora para [número de emergência].\"";}]
+ ["Alguém passou mal", ALL, function(d){return "[QUEM, EX.: MEU FILHO DE 5 ANOS] está com [SINTOMAS] em "+d.cidade+". Me diga onde buscar atendimento perto da região de "+d.hotel+" (farmácia, clínica ou pronto-socorro), como acionar o plano de saúde ou o seguro-viagem"+(d.tipo==="intl"?" e quais palavras usar no idioma local para explicar o problema":"")+". Não faça diagnóstico. Comece a resposta com: \"Se for uma emergência, ligue agora para [número de emergência].\"";}]
 ];
 
 var LISTS = {
@@ -314,11 +314,12 @@ function card(title,text){
   body.appendChild(a);return c;
 }
 
+var QM={casal:["em casal","um casal"],criancas:["em família, com crianças","uma família com crianças"],adultos:["em família, só com adultos","uma família de adultos"],amigos:["com amigos","um grupo de amigos"],sozinho:["sozinho","uma pessoa sozinha"]};
 function data(){
   var g=function(id){return document.getElementById(id).value.trim()};
   var gostos=g("gostos"),ida=g("ida"),volta=g("volta"),orig=g("origem");
   var periodo=(ida&&volta)?"de "+br(ida)+" a "+br(volta):(ida?"a partir de "+br(ida):"nas minhas férias de fim de ano");
-  return {tipo:state.tipo,cidade:g("cidade")||"[DESTINO]",hotel:g("hotel")||"[ONDE VOU FICAR]",ida:ida?br(ida):"[DATA DE IDA]",volta:volta?br(volta):"[DATA DE VOLTA]",periodo:periodo,saindo:orig?"sair de "+orig+" ":"",quem:g("quem")||"[QUEM VAI]",orc:g("orc"),gostosTxt:gostos?" Considere: "+gostos+".":""};
+  return {tipo:state.tipo,cidade:g("cidade")||"[DESTINO]",hotel:g("hotel")||"[ONDE VOU FICAR]",ida:ida?br(ida):"[DATA DE IDA]",volta:volta?br(volta):"[DATA DE VOLTA]",periodo:periodo,saindo:orig?"sair de "+orig+" ":"",quem:(QM[g("quem")]||QM.casal)[1],quemCom:(QM[g("quem")]||QM.casal)[0],orc:g("orc"),gostosTxt:gostos?" Considere: "+gostos+".":""};
 }
 
 function render(scroll){
@@ -336,7 +337,7 @@ var ids=["cidade","hotel","origem","ida","volta","quem","orc","gostos"];
 state.form=state.form||{};
 ids.forEach(function(id){var el=document.getElementById(id);if(state.form[id])el.value=state.form[id];el.addEventListener("change",function(){state.form[id]=el.value;save(state);});});
 document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();ids.forEach(function(id){state.form[id]=document.getElementById(id).value});save(state);render(true);});
-var LBL={praia:["Para onde você vai","Ex.: Jurerê, Florianópolis","Ex.: Rua das Gaivotas, 120, Jurerê"],brasil:["Cidade e estado","Ex.: Gramado, RS","Ex.: Hotel Serra Azul, Centro, Gramado"],intl:["Cidade e país","Ex.: Lisboa, Portugal","Ex.: Rua Augusta, 100, Lisboa"]};
+var LBL={praia:["Para onde você vai","Ex.: Florianópolis","Ex.: Jurerê"],brasil:["Cidade e estado","Ex.: Gramado, RS","Ex.: Centro"],intl:["Cidade e país","Ex.: Lisboa, Portugal","Ex.: Baixa"]};
 function setTipo(t){state.tipo=t;save(state);
   document.querySelectorAll("[data-tipo]").forEach(function(x){x.setAttribute("aria-selected",x.dataset.tipo===t?"true":"false")});
   document.getElementById("lcidade").textContent=LBL[t][0];document.getElementById("cidade").placeholder=LBL[t][1];document.getElementById("hotel").placeholder=LBL[t][2];
