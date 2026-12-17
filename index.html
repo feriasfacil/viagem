@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seu assistente de férias</title>
+<meta name="description" content="Preencha uma vez e receba prompts prontos para planejar as suas férias com IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#FBFCEE;--ink:#343B1B;--blue:#3971B8;--green:#C8D69B;--vanilla:#F6E6A5;--line:rgba(52,59,27,.25);--muted:#5d6440}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ivory);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.in{max-width:640px;margin:0 auto;padding:0 20px}
+section,.band{padding:36px 0}
+h1,h2{font-weight:800;letter-spacing:-.045em;line-height:.95;margin:0}
+h1{font-size:clamp(46px,13vw,72px)}
+h2{font-size:clamp(40px,11vw,60px)}
+.sub{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:18px}
+.sub p{margin:0;font-size:14px;max-width:62%}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:6px 16px;border:1.5px solid currentColor;border-radius:99px;background:transparent;color:inherit;font:inherit;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap;cursor:pointer}
+.top{background:var(--green)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0 30px;font-size:12px}
+.nav b{font-weight:600}
+.dot{display:inline-flex;align-items:center;justify-content:center;height:28px;padding:0 12px;border-radius:99px;background:var(--ink);color:var(--ivory);text-decoration:none;font-weight:600}
+.hero{padding:0 0 30px}
+.strip{border-bottom:1px solid var(--line);padding:14px 0;font-size:13px;text-align:center}
+.how{margin:18px 0 0;padding:0;list-style:none;counter-reset:s}
+.how li{counter-increment:s;display:flex;gap:12px;border-top:1px solid var(--line);padding:10px 0;font-size:14px}
+.how li::before{content:counter(s,decimal-leading-zero);font-weight:700}
+form{display:grid;gap:14px;margin-top:24px}
+label{display:block;font-weight:600;font-size:13px;margin-bottom:5px}
+label small{font-weight:400;color:var(--muted)}
+input,select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+input:focus,select:focus{outline:none;border-color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{min-height:38px}
+.tab[aria-selected=true]{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.go{width:100%;min-height:52px;border:0;border-radius:99px;background:var(--ink);color:var(--ivory);font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.note{font-size:12px;color:var(--muted);margin:8px 0 0}
+.list{margin-top:22px;border-bottom:1px solid var(--line)}
+details.row-acc,details.acc{border-top:1px solid var(--line)}
+details summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 0;font-size:15px;font-weight:500}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font-size:22px;font-weight:300;line-height:1}
+details[open]>summary::after{content:"–"}
+.acc-body{padding:0 0 16px}
+.prompt{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-height:170px;overflow:auto;margin:0 0 10px}
+.actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.actions .copy{grid-column:1/-1;background:var(--ink);color:var(--ivory);border-color:var(--ink);min-height:44px;font-size:14px}
+.actions .open{min-height:40px;font-size:12.5px;padding:6px 4px}
+.copied{background:var(--blue)!important;border-color:var(--blue)!important;color:#fff!important}
+.dark{background:var(--ink);color:var(--ivory)}
+.dark h2{color:var(--vanilla)}
+.dark{--line:rgba(251,252,238,.25);--muted:#d9dcc4}
+.dark .prompt{background:rgba(251,252,238,.06);color:var(--ivory)}
+.dark .actions .copy{background:var(--vanilla);color:var(--ink);border-color:var(--vanilla)}
+.check{list-style:none;margin:0;padding:0}
+.check li{border-top:1px solid var(--line)}
+.check label{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:14px;margin:0;padding:10px 0;cursor:pointer}
+.check input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--ink)}
+.check input:checked+span{text-decoration:line-through;color:var(--muted)}
+.reset{border:0;background:none;color:var(--muted);text-decoration:underline;font:inherit;font-size:12px;padding:8px 0;cursor:pointer}
+.vanilla{background:var(--vanilla)}
+.small{font-size:13px;margin:10px 0 0}
+.small a{color:inherit}
+footer{background:var(--ink);color:var(--ivory);padding:36px 0 40px}
+footer h2{color:var(--green)}
+footer p{font-size:14px;margin:14px 0 18px;max-width:80%}
+.hidden{display:none!important}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--ivory);border:1px solid var(--ivory);padding:10px 16px;border-radius:99px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;width:max-content;max-width:90%;text-align:center}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="in">
+  <div class="nav"><b>Marcella Di Pietro</b><a class="dot" href="https://wa.me/5548996233765?text=Oi%2C%20Marcella%21%20Recebi%20o%20seu%20assistente%20de%20viagem." target="_blank" rel="noopener">WhatsApp</a></div>
+  <div class="hero">
+    <h1>Suas férias,<br>sem perrengue.</h1>
+    <div class="sub"><p>Um presente para você planejar as férias com IA, de um jeito simples.</p><a class="pill" href="#roteiro">Começar</a></div>
+  </div>
+</div></div>
+<div class="strip"><div class="in">Restaurantes. Praias. Passeios. Compras. Chuva. Imprevistos, também.</div></div>
+
+<section id="roteiro"><div class="in">
+  <h2>O roteiro.</h2>
+  <div class="sub"><p>Vai para longe, para a casa de praia ou vai curtir a própria cidade? Preencha uma vez e deixe a IA fazer a parte chata.</p></div>
+  <ol class="how">
+    <li>Conte para onde vai e toque em "Montar meus prompts".</li>
+    <li>Abra um prompt e toque em "ChatGPT", "Gemini" ou "Claude". O texto já vai copiado.</li>
+    <li>Na IA, toque e segure na caixa de mensagem, escolha "Colar" e envie.</li>
+  </ol>
+  <form id="f" autocomplete="off">
+    <div><label>Que tipo de férias?</label>
+      <div class="tabs" id="tipo">
+        <button type="button" class="pill tab" aria-selected="true" data-tipo="praia">Praia ou perto de casa</button>
+        <button type="button" class="pill tab" aria-selected="false" data-tipo="brasil">Viagem no Brasil</button>
+        <button type="button" class="pill tab" aria-selected="false" data-tipo="intl">Viagem internacional</button>
+      </div></div>
+    <div><label for="cidade" id="lcidade">Para onde você vai</label><input id="cidade" placeholder="Ex.: Jurerê, Florianópolis" required></div>
+    <div><label for="hotel">Onde você vai ficar <small>(hotel, casa de praia ou a sua casa)</small></label><input id="hotel" placeholder="Ex.: Rua das Gaivotas, 120, Jurerê" required></div>
+    <div><label for="origem">De onde você sai <small>(opcional)</small></label><input id="origem" placeholder="Ex.: Trindade, Florianópolis"></div>
+    <div class="two">
+      <div><label for="ida">Ida</label><input id="ida" type="date"></div>
+      <div><label for="volta">Volta</label><input id="volta" type="date"></div>
+    </div>
+    <div><label for="quem">Quem vai com você</label><input id="quem" placeholder="Ex.: casal com 2 filhos de 5 e 8 anos"></div>
+    <div><label for="orc">Orçamento</label>
+      <select id="orc"><option value="médio">Nem tanto, nem tão pouco</option><option value="econômico">Econômico</option><option value="alto">Sem economizar</option></select></div>
+    <div><label for="gostos">Gostos e restrições <small>(opcional)</small></label><input id="gostos" placeholder="Ex.: vegetariano, ama frutos do mar, não abre mão de um bom vinho"></div>
+    <button class="go" type="submit">Montar meus prompts</button>
+    <p class="note">Seus dados ficam só neste celular. Nada é enviado para ninguém.</p>
+  </form>
+</div></section>
+
+<section id="out" class="hidden vanilla"><div class="in">
+  <h2>Seus prompts.</h2>
+  <div class="sub"><p>Toque em cada um para abrir.</p></div>
+  <div class="list" id="viagem"></div>
+</div></section>
+
+<section id="imp" class="hidden dark"><div class="in">
+  <h2>Se algo sair do roteiro.</h2>
+  <div class="sub"><p>Torcemos para você nunca precisar desta parte. Se precisar, troque o que estiver entre [colchetes] antes de enviar.</p></div>
+  <div class="list" id="imprevistos"></div>
+</div></section>
+
+<section><div class="in">
+  <h2>As listas.</h2>
+  <div class="sub"><p>Para quem vai viajar ou só está fazendo as malas para a casa de praia.</p></div>
+  <div class="list">
+    <details class="acc"><summary>Antes de sair de casa.</summary><div class="acc-body">
+      <ul class="check" data-list="antes"></ul>
+      <p class="note intl-only" style="margin:14px 0 4px"><strong>Viagem internacional</strong></p>
+      <ul class="check intl-only" data-list="docs"></ul>
+      <button class="reset" data-reset="antes">Desmarcar tudo</button></div></details>
+    <details class="acc"><summary>A mala.</summary><div class="acc-body">
+      <div class="tabs" role="tablist" style="margin-bottom:10px">
+        <button class="pill tab" role="tab" aria-selected="true" data-tab="casa">Casa de praia</button>
+        <button class="pill tab" role="tab" aria-selected="false" data-tab="praia">Praia</button>
+        <button class="pill tab" role="tab" aria-selected="false" data-tab="frio">Frio</button>
+        <button class="pill tab" role="tab" aria-selected="false" data-tab="criancas">Com crianças</button>
+      </div>
+      <ul class="check" data-list="casa"></ul>
+      <ul class="check hidden" data-list="praia"></ul>
+      <ul class="check hidden" data-list="frio"></ul>
+      <ul class="check hidden" data-list="criancas"></ul>
+      <button class="reset" data-reset="mala">Desmarcar tudo</button></div></details>
+  </div>
+  <p class="note">O que você marcar fica salvo neste celular e neste navegador. Se limpar o histórico ou trocar de aparelho, as marcações somem.</p>
+  <p class="small">Não usa IA? O ChatGPT funciona no navegador, grátis: <a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a>. Ou baixe o app: <a href="https://apps.apple.com/app/chatgpt/id6448311069" target="_blank" rel="noopener">iPhone</a> · <a href="https://play.google.com/store/apps/details?id=com.openai.chatgpt" target="_blank" rel="noopener">Android</a>.</p>
+  <p class="small">As respostas são geradas pela IA que você escolher, não por esta página. Confira horários, preços e endereços no Google Maps ou no site oficial antes de ir.</p>
+</div></section>
+
+<footer><div class="in">
+  <h2>Boas férias.</h2>
+  <p>É assim que eu uso IA para facilitar a rotina das clínicas. Que as suas férias sejam leves. Boas festas!</p>
+  <a class="pill" href="https://wa.me/5548996233765?text=Oi%2C%20Marcella%21%20Recebi%20o%20seu%20assistente%20de%20viagem." target="_blank" rel="noopener">Marcella Di Pietro · WhatsApp (48) 99623-3765</a>
+</div></footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+var SEG = "\n\nPesquise na internet e cite a fonte de cada informação, com link. Para cada lugar, diga o que eu devo confirmar no Google Maps ou no site oficial antes de ir (horário, preço, se ainda está aberto). Antes de responder, revise tudo o que escreveu e corrija erros de nome, endereço, horário, preço ou distância. Se não tiver certeza de algo, diga que não tem certeza. Termine a resposta com a frase: \"Essas informações foram pesquisadas por uma IA e podem conter erros.\"";
+
+function maps(h){return "https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(h)+"&destination=[NOME E ENDEREÇO DO LUGAR]";}
+
+// t: lista de tipos em que o prompt aparece (praia, brasil, intl)
+var ALL=["praia","brasil","intl"], NAC=["praia","brasil"];
+var VIAGEM = [
+ ["Antes de ir", ["intl"], function(d){return "Vou viajar para "+d.cidade+" "+d.periodo+", "+d.quem+". Sou brasileiro. Me diga o que preciso resolver antes de ir: documentos e visto, validade mínima do passaporte exigida, vacinas exigidas, moeda e a melhor forma de pagar, tipo de tomada, clima esperado nessas datas, feriados locais ou eventos que mudam horários ou lotam a cidade nesse período.";}],
+ ["Antes de ir", ["brasil"], function(d){return "Vou viajar para "+d.cidade+" "+d.periodo+", "+d.quem+". Me diga o que preciso saber antes de ir: clima esperado nessas datas, feriados ou eventos que lotam a cidade ou mudam horários, o que precisa ser reservado com antecedência, documentos exigidos para embarque (inclusive de crianças, se houver) e cuidados de segurança para turistas na região.";}],
+ ["Chegar sem estresse", ["praia"], function(d){return "Vou "+d.saindo+"para "+d.hotel+", em "+d.cidade+", "+d.periodo+". Qual o melhor dia e horário para sair e pegar menos trânsito, considerando fins de semana e feriados de fim de ano? Diga também como costuma ser o trânsito e o estacionamento na região nessa época e se há alguma obra ou bloqueio de via anunciado.";}],
+ ["Seu roteiro, dia a dia", ALL, function(d){return "Monte um roteiro dia a dia para "+d.cidade+" "+d.periodo+", para "+d.quem+", orçamento "+d.orc+". Vou ficar em "+d.hotel+". Agrupe os passeios por região para evitar deslocamentos longos, sugira o melhor horário de cada um e marque quais precisam de ingresso ou reserva com antecedência."+d.gostosTxt;}],
+ ["Onde comer perto de você", ALL, function(d){return "Vou ficar em "+d.hotel+", em "+d.cidade+". Me indique os 3 melhores restaurantes perto daqui para "+d.quem+", orçamento "+d.orc+"."+d.gostosTxt+" Para cada um: tipo de comida, faixa de preço por pessoa, distância e tempo estimado a pé e de carro ou transporte público, se precisa de reserva e como reservar, e um link do Google Maps com a rota saindo daqui neste formato: "+maps(d.hotel);}],
+ ["Praias perto de você", ["praia"], function(d){return "Vou ficar em "+d.hotel+", em "+d.cidade+", "+d.periodo+", com "+d.quem+". Quais são as 5 melhores praias perto daqui para esse grupo? Para cada uma: condição do mar (se é boa para crianças ou para quem não nada bem), estrutura (salva-vidas, banheiro, quiosques), estacionamento, melhor horário para chegar e se ela aparece como própria para banho no relatório de balneabilidade mais recente do órgão ambiental do estado. Inclua o link do Google Maps com a rota saindo daqui neste formato: "+maps(d.hotel);}],
+ ["Mercado e delivery", ["praia"], function(d){return "Vou ficar em "+d.hotel+", em "+d.cidade+", "+d.periodo+". Me indique os mercados, padarias, peixarias e farmácias mais próximos, com horário de funcionamento (inclusive no Natal e no Ano-Novo, se cair nas datas), e os aplicativos de delivery de comida e de mercado que atendem esse endereço. Coloque o link do Google Maps de cada lugar.";}],
+ ["Um respiro na natureza", ALL, function(d){return "Quais são os 3 melhores lugares de natureza (parques, praias, trilhas, mirantes) em "+d.cidade+" ou num raio de até 2 horas, para "+d.quem+", "+d.periodo+"? Para cada um: como chegar saindo de "+d.hotel+", tempo de deslocamento, custo de entrada, melhor horário, nível de dificuldade e o que levar. Inclua um link do Google Maps com a rota saindo daqui neste formato: "+maps(d.hotel);}],
+ ["Compras sem perder tempo", ALL, function(d){return "Quais são os 3 melhores lugares para fazer compras em "+d.cidade+", orçamento "+d.orc+"? Separe por tipo (lembranças e produtos locais, feira ou mercado de rua, shopping ou outlet). Para cada um: o que vale a pena comprar lá, faixa de preço, dias e horários de funcionamento, distância de "+d.hotel+" e um link do Google Maps com a rota neste formato: "+maps(d.hotel)+(d.tipo==="intl"?" Diga também a regra de reembolso de imposto para turistas (tax free), se existir no país, e o limite da cota de compras para voltar ao Brasil.":"");}],
+ ["Do aeroporto até onde você vai ficar", ["brasil","intl"], function(d){return "Chego em "+d.cidade+" em "+d.ida+". Compare as formas de ir do aeroporto principal até "+d.hotel+": táxi, aplicativo, transfer e transporte público. Para cada uma: preço estimado, tempo, onde pegar dentro do aeroporto e cuidados com golpes comuns para turistas. Faça o mesmo para a volta em "+d.volta+".";}],
+ ["Se chover", ALL, function(d){return "Se chover em algum dia "+d.periodo+" em "+d.cidade+", quais são as 5 melhores atividades cobertas para "+d.quem+", orçamento "+d.orc+"? Para cada uma: preço, horário, se precisa de ingresso antecipado e distância de "+d.hotel+"."+(d.tipo==="praia"?" Inclua também 3 ideias para fazer dentro de casa com esse grupo.":"");}],
+ ["Para se virar no idioma", ["intl"], function(d){return "Vou para "+d.cidade+". Me passe as 20 frases mais úteis no idioma local, com a pronúncia escrita do jeito que um brasileiro lê, para: restaurante (pedir, alergia, conta), transporte, compras, emergência médica e farmácia. Se o idioma for português, me passe as palavras e expressões locais que um brasileiro pode não entender.";}]
+];
+
+var IMPREV = [
+ ["Contatos de emergência", ALL, function(d){return "Vou ficar em "+d.hotel+", em "+d.cidade+". Me liste a farmácia 24 horas mais próxima, o hospital com pronto-socorro mais próximo (diga se é público ou particular), os números de emergência"+(d.tipo==="intl"?" do país e o endereço e telefone do consulado brasileiro":" da região")+", com link do Google Maps de cada endereço.";}],
+ ["Voo atrasado ou cancelado", ["brasil","intl"], function(d){return "Meu voo [COMPANHIA E NÚMERO DO VOO, SE TIVER] de [ORIGEM] para [DESTINO] foi [ATRASADO / CANCELADO]. Me diga, passo a passo, o que fazer agora no aeroporto, quais são os meus direitos (alimentação, hospedagem, remarcação, reembolso) pelas regras da ANAC, se o voo sai do Brasil, ou pela regra do país e da companhia, se sai de outro lugar, e o que guardar de comprovante.";}],
+ ["Mala extraviada", ["brasil","intl"], function(d){return "Minha mala não chegou no voo [COMPANHIA E NÚMERO DO VOO] em "+d.cidade+". Me diga o que fazer antes de sair do aeroporto, qual documento pedir à companhia, os prazos para reclamar, o que posso comprar e ser reembolsado enquanto a mala não chega, e como acionar o seguro-viagem.";}],
+ ["Documento perdido ou roubado", ["intl"], function(d){return "Perdi [PASSAPORTE / RG / CARTÃO] em "+d.cidade+". Me diga o passo a passo: boletim de ocorrência local, contato com o consulado brasileiro (endereço, telefone e horário), como tirar documento de emergência para voltar ao Brasil e como bloquear cartões.";}],
+ ["Documento ou cartão perdido", NAC, function(d){return "Perdi [RG / CNH / CARTÃO / CELULAR] em "+d.cidade+". Me diga o passo a passo: como fazer o boletim de ocorrência on-line no estado, como bloquear cartões e o chip do celular, e como tirar a segunda via do documento.";}],
+ ["Alguém passou mal", ALL, function(d){return "[QUEM, EX.: MEU FILHO DE 5 ANOS] está com [SINTOMAS] em "+d.cidade+". Me diga onde buscar atendimento perto de "+d.hotel+" (farmácia, clínica ou pronto-socorro), como acionar o plano de saúde ou o seguro-viagem"+(d.tipo==="intl"?" e quais palavras usar no idioma local para explicar o problema":"")+". Não faça diagnóstico. Comece a resposta com: \"Se for uma emergência, ligue agora para [número de emergência].\"";}]
+];
+
+var LISTS = {
+ antes:["Plantas regadas e alguém combinado para cuidar","Pet com hospedagem ou cuidador combinado","Geladeira sem nada que estrague","Lixo para fora","Aparelhos fora da tomada","Registro de gás fechado","Janelas e portas trancadas","Portaria ou vizinho avisados","Carregador, cabo e carregador portátil","Remédios de uso contínuo, com receita","Reservas salvas para ver sem internet"],
+ docs:["Passaporte ou RG dentro da validade exigida pelo país","Visto, se o país exigir","Seguro-viagem contratado e número de atendimento anotado","Banco avisado da viagem e limite do cartão conferido","Chip internacional, eSIM ou roaming ativado","Adaptador de tomada","Cópia digital dos documentos no celular e no e-mail","Comprovante de vacina, se o país exigir"],
+ casa:["Roupa de cama e banho (se a casa não tiver)","Compras do primeiro dia: café, água, pão, frutas, algo para o jantar","Papel higiênico, detergente e sacos de lixo","Guarda-sol, cadeira e cooler","Protetor solar e repelente","Lanterna ou luz de emergência","Extensão e carregadores","Kit básico de primeiros socorros","Jogos ou livro para o dia de chuva"],
+ praia:["Protetor solar","Chapéu ou boné","Óculos de sol","Roupa de banho (2)","Saída de praia","Chinelo","Repelente","Garrafa de água","Bolsa estanque para o celular"],
+ frio:["Casaco impermeável","Segunda pele","Gorro","Luvas","Cachecol","Meias grossas","Sapato fechado confortável","Hidratante e protetor labial"],
+ criancas:["Documentos e autorização de viagem dos filhos, se for o caso","Remédios infantis com receita","Termômetro","Lanches","Brinquedo ou fone para a estrada ou o voo","Troca de roupa na bagagem de mão","Protetor e repelente infantis"]
+};
+
+var AIS = [["ChatGPT","https://chatgpt.com/"],["Gemini","https://gemini.google.com/app"],["Claude","https://claude.ai/new"]];
+var KEY="assistente-viagem-v1";
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
+function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+var state=load(); state.checks=state.checks||{};
+
+function br(iso){if(!iso)return "[DATA]";var p=iso.split("-");return p[2]+"/"+p[1]+"/"+p[0];}
+function toast(t){var el=document.getElementById("toast");el.textContent=t;el.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove("show")},2200);}
+
+function copy(text){
+  var ok=false;
+  try{var ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.top="0";ta.style.opacity="0";document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,text.length);ok=document.execCommand("copy");document.body.removeChild(ta);}catch(e){}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).catch(function(){});ok=true;}
+  return ok;
+}
+
+function card(title,text){
+  var c=document.createElement("details");c.className="row-acc";
+  var h=document.createElement("summary");h.textContent=title;c.appendChild(h);
+  var body=document.createElement("div");body.className="acc-body";c.appendChild(body);
+  var p=document.createElement("p");p.className="prompt";p.textContent=text;body.appendChild(p);
+  var a=document.createElement("div");a.className="actions";
+  var b=document.createElement("button");b.type="button";b.className="pill copy";b.textContent="Copiar";
+  b.onclick=function(){copy(text);b.classList.add("copied");b.textContent="Copiado";setTimeout(function(){b.classList.remove("copied");b.textContent="Copiar"},2000);};
+  a.appendChild(b);
+  AIS.forEach(function(ai){
+    var l=document.createElement("a");l.className="pill open";l.href=ai[1];l.target="_blank";l.rel="noopener";l.textContent=ai[0];
+    l.onclick=function(){copy(text);toast("Copiado. Na "+ai[0]+", toque e segure na caixa de mensagem e escolha Colar.");};
+    a.appendChild(l);
+  });
+  body.appendChild(a);return c;
+}
+
+function data(){
+  var g=function(id){return document.getElementById(id).value.trim()};
+  var gostos=g("gostos"),ida=g("ida"),volta=g("volta"),orig=g("origem");
+  var periodo=(ida&&volta)?"de "+br(ida)+" a "+br(volta):(ida?"a partir de "+br(ida):"nas minhas férias de fim de ano");
+  return {tipo:state.tipo,cidade:g("cidade")||"[DESTINO]",hotel:g("hotel")||"[ONDE VOU FICAR]",ida:ida?br(ida):"[DATA DE IDA]",volta:volta?br(volta):"[DATA DE VOLTA]",periodo:periodo,saindo:orig?"sair de "+orig+" ":"",quem:g("quem")||"[QUEM VAI]",orc:g("orc"),gostosTxt:gostos?" Considere: "+gostos+".":""};
+}
+
+function render(scroll){
+  var d=data();
+  var v=document.getElementById("viagem"),im=document.getElementById("imprevistos");
+  v.innerHTML="";im.innerHTML="";
+  var n=0;
+  VIAGEM.forEach(function(x){if(x[1].indexOf(d.tipo)>-1){n++;v.appendChild(card(x[0]+".",x[2](d)+SEG))}});
+  IMPREV.forEach(function(x){if(x[1].indexOf(d.tipo)>-1)im.appendChild(card(x[0]+".",x[2](d)+SEG))});
+  document.getElementById("out").classList.remove("hidden");
+  document.getElementById("imp").classList.remove("hidden");if(scroll)document.getElementById("out").scrollIntoView({behavior:"smooth"});
+}
+
+var ids=["cidade","hotel","origem","ida","volta","quem","orc","gostos"];
+state.form=state.form||{};
+ids.forEach(function(id){var el=document.getElementById(id);if(state.form[id])el.value=state.form[id];el.addEventListener("change",function(){state.form[id]=el.value;save(state);});});
+document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();ids.forEach(function(id){state.form[id]=document.getElementById(id).value});save(state);render(true);});
+var LBL={praia:["Para onde você vai","Ex.: Jurerê, Florianópolis","Ex.: Rua das Gaivotas, 120, Jurerê"],brasil:["Cidade e estado","Ex.: Gramado, RS","Ex.: Hotel Serra Azul, Centro, Gramado"],intl:["Cidade e país","Ex.: Lisboa, Portugal","Ex.: Rua Augusta, 100, Lisboa"]};
+function setTipo(t){state.tipo=t;save(state);
+  document.querySelectorAll("[data-tipo]").forEach(function(x){x.setAttribute("aria-selected",x.dataset.tipo===t?"true":"false")});
+  document.getElementById("lcidade").textContent=LBL[t][0];document.getElementById("cidade").placeholder=LBL[t][1];document.getElementById("hotel").placeholder=LBL[t][2];
+  document.querySelectorAll(".intl-only").forEach(function(x){x.classList.toggle("hidden",t!=="intl")});
+  if(!document.getElementById("out").classList.contains("hidden"))render(false);
+}
+document.querySelectorAll("[data-tipo]").forEach(function(b){b.onclick=function(){setTipo(b.dataset.tipo)}});
+setTipo(state.tipo||"praia");
+if(state.form.cidade)render(false);
+
+Object.keys(LISTS).forEach(function(k){
+  var ul=document.querySelector('[data-list="'+k+'"]');
+  LISTS[k].forEach(function(item,i){
+    var id=k+"-"+i,li=document.createElement("li"),lab=document.createElement("label"),cb=document.createElement("input"),sp=document.createElement("span");
+    cb.type="checkbox";cb.checked=!!state.checks[id];sp.textContent=item;
+    cb.onchange=function(){state.checks[id]=cb.checked;save(state)};
+    lab.appendChild(cb);lab.appendChild(sp);li.appendChild(lab);ul.appendChild(li);
+  });
+});
+document.querySelectorAll("[data-reset]").forEach(function(b){b.onclick=function(){
+  var keys=b.dataset.reset==="mala"?["casa","praia","frio","criancas"]:["antes","docs"];
+  keys.forEach(function(k){document.querySelectorAll('[data-list="'+k+'"] input').forEach(function(cb,i){cb.checked=false;state.checks[k+"-"+i]=false})});save(state);
+}});
+document.querySelectorAll("[data-tab]").forEach(function(t){t.onclick=function(){
+  document.querySelectorAll("[data-tab]").forEach(function(x){x.setAttribute("aria-selected",x===t?"true":"false")});
+  ["casa","praia","frio","criancas"].forEach(function(k){document.querySelector('[data-list="'+k+'"]').classList.toggle("hidden",k!==t.dataset.tab)});
+}});
+})();
+</script>
+</body>
+</html>
