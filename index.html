@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ivory:#FFFFFF;--ink:#26261C;--blue:#5B5A36;--green:#737048;--vanilla:#F7F08C;--line:rgba(38,38,28,.22);--muted:#5f5e4c}
+:root{--ivory:#FFF2D8;--ink:#14442E;--blue:#2F64A0;--sky:#3F7AB6;--green:#14442E;--vanilla:#F7E080;--line:rgba(20,68,46,.22);--muted:#4d6a5a}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ivory);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -76,7 +76,7 @@ footer p{font-size:14px;margin:14px 0 18px;max-width:80%}
 .maps{display:flex;flex-wrap:wrap;gap:6px}
 .pill.solid{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
 .rain{margin:18px 0 0;padding:14px 16px;border-radius:14px;background:var(--vanilla)}.rain p{margin:0 0 10px;font-size:14px}
-.hero-v{position:relative;min-height:100svh;min-height:100vh;color:var(--vanilla);background:#1c1c14;overflow:hidden}
+.hero-v{position:relative;min-height:100svh;min-height:100vh;color:var(--vanilla);background:var(--green);overflow:hidden}
 .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.05) 40%,rgba(0,0,0,.55) 100%)}
 .hv-in{position:relative;max-width:640px;margin:0 auto;padding:0 20px;min-height:100svh;min-height:100vh;display:flex;flex-direction:column}
@@ -99,15 +99,39 @@ footer p{font-size:14px;margin:14px 0 18px;max-width:80%}
 h2.mid{font-size:clamp(28px,8vw,40px);letter-spacing:-.05em;line-height:1.02}
 .steps{display:grid;grid-template-columns:1fr;gap:0;margin-top:24px}
 .step{border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin-top:-1px;min-height:130px;display:flex;flex-direction:column}
-.step small{font-size:11px}.step h3{font-size:22px;font-weight:400;letter-spacing:-.03em;margin:2px 0 auto;color:var(--green)}.step p{font-size:13px;margin:18px 0 0}
-@media(min-width:560px){.steps{grid-template-columns:1fr 1fr}.step:nth-child(3){grid-column:2}}
+.step small{font-size:11px}.step h3{font-size:22px;font-weight:500;letter-spacing:-.03em;margin:2px 0 auto;color:var(--blue)}.step p{font-size:13px;margin:18px 0 0}
+@media(min-width:560px){.steps{grid-template-columns:1fr 1fr}}
 .go{background:var(--vanilla)!important;color:var(--ink)!important}
-.vanilla{background:#F3F2EA}
-.green{background:var(--green);color:var(--vanilla)}.green{--line:rgba(247,240,140,.35);--muted:#f2efc4}.green .pill.solid{background:var(--vanilla);color:var(--ink);border-color:var(--vanilla)}.green .rain{background:rgba(0,0,0,.18)}.green .check input{accent-color:var(--vanilla)}
+.vanilla{background:var(--vanilla)}
+.green{background:var(--sky);color:#fff}.green h2,.green .h3{color:#fff}.green{--line:rgba(255,255,255,.4);--muted:#eef4fb}.green .pill{color:#fff}.green .pill.solid{background:#fff;color:var(--blue);border-color:#fff;outline-color:var(--blue)}.green .rain{background:rgba(0,0,0,.16)}.green .check input{accent-color:var(--vanilla)}
 footer h2{color:var(--vanilla)!important}
 .hidden{display:none!important}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--ivory);border:1px solid var(--ivory);padding:10px 16px;border-radius:99px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;width:max-content;max-width:90%;text-align:center}
 .toast.show{opacity:1}
+/*x*/
+/* ordem de cores (18/12): azul perto do vídeo, verde embaixo */
+.hero-v{background:var(--sky)}
+.olive{background:var(--sky);color:#fff}.olive .big,.olive .lbl{color:#fff}.olive .stats b{color:var(--vanilla)}.olive .feat li{border-top-color:rgba(255,255,255,.4)}.olive .feat li::before{color:var(--vanilla)}
+.green{background:var(--green);color:var(--ivory);border-top:1px solid rgba(255,242,216,.25)}.green h2,.green .h3{color:var(--vanilla)}.green{--line:rgba(255,242,216,.25);--muted:#e9e2c8}.green .pill{color:var(--ivory)}.green .pill.solid{background:var(--vanilla);color:var(--ink);border-color:var(--vanilla);outline-color:var(--ink)}.green .rain{background:rgba(255,255,255,.08)}
+/* botões: retângulo com linha dupla (ref. 18/12) */
+.pill,.go,.ypill,.actions .copy{border-radius:2px!important;border:2px solid currentColor;outline:1px solid currentColor;outline-offset:-5px}
+.pill{color:var(--blue);padding:6px 18px;min-height:40px}
+.dark .pill,footer .pill,.olive .pill{color:inherit}
+.pill.solid{background:var(--ink);color:var(--ivory);border-color:var(--ink);outline-color:var(--ivory)}
+.tab[aria-selected=true]{background:var(--blue);color:#fff;border-color:var(--blue);outline-color:#fff}
+.actions .copy{background:var(--ink);color:var(--ivory);border-color:var(--ink);outline-color:var(--ivory)}
+.actions .open{background:transparent}
+.copied{background:var(--blue)!important;border-color:var(--blue)!important;color:#fff!important;outline-color:#fff!important}
+.dark .actions .copy{background:var(--vanilla);color:var(--ink);border-color:var(--vanilla);outline-color:var(--ink)}
+.go{border:2px solid var(--ink)!important;outline:1px solid var(--ink)!important;outline-offset:-6px!important;border-radius:2px!important}
+.ypill{border:2px solid var(--vanilla);outline:1px solid var(--ink);outline-offset:-5px;padding:8px 14px}
+footer .pill{color:var(--vanilla)}
+input,select{border-radius:4px;background:#fff}
+.logo small{display:block;font-size:10px;font-weight:500;letter-spacing:0;text-transform:none;margin-bottom:4px;opacity:.9}
+.olive .feat{margin:0 0 26px;padding:0;list-style:none}.olive .feat li{border-top:1px solid rgba(247,224,128,.35);padding:9px 0;font-size:15px}.olive .feat li::before{content:"✦ ";}
+.big{margin-bottom:14px}
+.check input{accent-color:var(--blue)}
+
 </style>
 </head>
 <body>
@@ -116,7 +140,7 @@ footer h2{color:var(--vanilla)!important}
   <video class="bgv" autoplay muted loop playsinline preload="auto" poster="poster.jpg"><source src="hero.mp4" type="video/mp4"></video>
   <div class="shade"></div>
   <div class="hv-in">
-    <div class="nav"><b class="logo">Marcella<br>Di Pietro</b><nav><a href="#floripa">Floripa</a><a class="ypill" href="https://wa.me/5548996233765?text=Oi%2C%20Marcella%21%20Recebi%20o%20seu%20assistente%20de%20viagem." target="_blank" rel="noopener">WhatsApp &rarr;</a></nav></div>
+    <div class="nav"><b class="logo"><small>Um presente de:</small>Marcella<br>Di Pietro</b><nav><a href="#floripa">Floripa</a><a class="ypill" href="https://wa.me/5548996233765?text=Oi%2C%20Marcella%21%20Recebi%20o%20seu%20assistente%20de%20f%C3%A9rias." target="_blank" rel="noopener">WhatsApp &rarr;</a></nav></div>
     <div class="intro"><p>Planeje as suas férias com IA, sem perrengue: restaurantes, passeios, praias e imprevistos.</p><a class="uline" href="#roteiro">&#10022; Montar meus prompts &rarr;</a></div>
     <div class="bottom"><span class="tag"><i>+13</i> PROMPTS PRONTOS</span><h1>Suas férias,<br>sem perrengue.</h1></div>
   </div>
@@ -124,16 +148,52 @@ footer h2{color:var(--vanilla)!important}
 
 <section class="olive"><div class="in">
   <p class="lbl">[ UM PRESENTE ]</p>
-  <p class="big">Vai para longe, para a casa de praia ou vai curtir a própria cidade? Preencha uma vez e deixe a IA fazer a parte chata. Você escolhe a IA, a página monta os pedidos.</p>
+  <p class="big">Vai para longe, para outro lugar do Brasil, casa de praia ou vai curtir Floripa? Preencha uma vez e deixe a IA fazer a parte chata.</p>
+  <p class="lbl" style="margin-bottom:6px">Você vai encontrar neste site:</p>
+  <ul class="feat"><li>Checklists para não esquecer nada importante</li><li>Prompts “profissionais”</li><li>Dicas pessoais</li></ul>
   <div class="stats"><div><b>13</b><span>Prompts prontos para copiar e colar.</span></div><div><b>3</b><span>Tipos de férias: casa de praia, viagem nacional ou internacional.</span></div><div><b>0</b><span>Cadastros. Seus dados ficam só no celular.</span></div></div>
+</div></section>
+
+<section id="listas"><div class="in">
+  <h2>Checklists úteis</h2>
+  <div class="sub"><p>Para quem vai viajar ou só está fazendo as malas para a casa de praia. Toque em cada um para abrir.</p></div>
+  <div class="list">
+    <details class="acc"><summary>Antes de sair de casa</summary><div class="acc-body">
+      <ul class="check" data-list="antes"></ul>
+      <p class="note" style="margin:14px 0 4px"><strong>Se for viagem internacional</strong></p>
+      <ul class="check" data-list="docs"></ul>
+      <button class="reset" data-reset="antes,docs">Desmarcar tudo</button></div></details>
+    <details class="acc"><summary>A mala</summary><div class="acc-body">
+      <div class="tabs" role="tablist" style="margin-bottom:10px">
+        <button class="pill tab" role="tab" aria-selected="true" data-tab="casa">Casa de praia</button>
+        <button class="pill tab" role="tab" aria-selected="false" data-tab="praia">Praia</button>
+        <button class="pill tab" role="tab" aria-selected="false" data-tab="frio">Frio</button>
+        <button class="pill tab" role="tab" aria-selected="false" data-tab="criancas">Com crianças</button>
+      </div>
+      <ul class="check" data-list="casa"></ul>
+      <ul class="check hidden" data-list="praia"></ul>
+      <ul class="check hidden" data-list="frio"></ul>
+      <ul class="check hidden" data-list="criancas"></ul>
+      <button class="reset" data-reset="casa,praia,frio,criancas">Desmarcar tudo</button></div></details>
+    <details class="acc"><summary>Documentos essenciais</summary><div class="acc-body">
+      <p class="note" style="margin:0 0 4px"><strong>Viagem nacional</strong></p>
+      <ul class="check" data-list="docnac"></ul>
+      <p class="note" style="margin:14px 0 4px"><strong>Viagem internacional</strong></p>
+      <ul class="check" data-list="docintl"></ul>
+      <p class="note">Regras de documentos mudam e variam por país e companhia aérea. Confira no site da companhia e, para outro país, no consulado dele antes de ir.</p>
+      <button class="reset" data-reset="docnac,docintl">Desmarcar tudo</button></div></details>
+  </div>
+  <p class="note">O que você marcar fica salvo neste celular e neste navegador. Se limpar o histórico ou trocar de aparelho, as marcações somem.</p>
+  
 </div></section>
 
 <section id="roteiro"><div class="in">
   <div class="hd"><h2 class="mid">Planejar as férias com IA nunca foi tão fácil.</h2><p class="lbl">[ COMO FUNCIONA ]</p></div>
   <div class="steps">
-    <div class="step"><small>[ 01 ]</small><h3>Conte</h3><p>Para onde vai, onde vai ficar e com quem. Depois toque em "Montar meus prompts".</p></div>
+    <div class="step"><small>[ 01 ]</small><h3>Personalize</h3><p>Para onde vai, onde vai ficar e com quem. Depois toque em "Montar meus prompts".</p></div>
     <div class="step"><small>[ 02 ]</small><h3>Escolha</h3><p>Abra um prompt e toque em "ChatGPT", "Gemini" ou "Claude". O texto já vai copiado.</p></div>
     <div class="step"><small>[ 03 ]</small><h3>Cole</h3><p>Na IA, toque e segure na caixa de mensagem, escolha "Colar" e envie.</p></div>
+    <div class="step"><small>[ 04 ]</small><h3>Aproveite</h3><p>Agora é só curtir suas férias com mais facilidade e informação!</p></div>
   </div>
   <form id="f" autocomplete="off">
     <div><label>Que tipo de férias?</label>
@@ -154,8 +214,10 @@ footer h2{color:var(--vanilla)!important}
       <select id="orc"><option value="médio">Nem tanto, nem tão pouco</option><option value="econômico">Econômico</option><option value="alto">Sem economizar</option></select></div>
     <div><label for="gostos">Gostos e restrições <small>(opcional)</small></label><input id="gostos" placeholder="Ex.: comida vegetariana, frutos do mar, vinho"></div>
     <button class="go" type="submit">Montar meus prompts</button>
-    <p class="note">Não pedimos nome, endereço nem contato. O que você digita fica só neste celular e não é enviado para ninguém, nem para mim. Você só compartilha com a IA o que decidir colar lá.</p>
+    <p class="note">Nenhuma informação é compartilhada: todos os dados ficam apenas no dispositivo que você usar e não são enviados para ninguém. Você só compartilha com a sua IA quando colar lá.</p>
   </form>
+  <p class="small">Não usa IA? O ChatGPT funciona no navegador, grátis: <a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a>. Ou baixe o app: <a href="https://apps.apple.com/app/chatgpt/id6448311069" target="_blank" rel="noopener">iPhone</a> · <a href="https://play.google.com/store/apps/details?id=com.openai.chatgpt" target="_blank" rel="noopener">Android</a>.</p>
+  <p class="small">As respostas são geradas pela IA que você escolher, não por esta página. Confira horários, preços e endereços no Google Maps ou no site oficial antes de ir.</p>
 </div></section>
 
 <section id="out" class="hidden vanilla"><div class="in">
@@ -173,67 +235,42 @@ footer h2{color:var(--vanilla)!important}
 <section class="green" id="floripa"><div class="in">
   <h2>Vai curtir Floripa?</h2>
   <div class="sub"><p>As minhas dicas: lugares que eu conheço e amo. Toque em cada um para abrir.</p></div>
-  <h3 class="h3">3 trilhas que eu amo.</h3>
+  <h3 class="h3">3 trilhas que eu amo!</h3>
   <div class="list">
-    <details class="acc"><summary>Trilha do Vale da Utopia (Palhoça).</summary><div class="acc-body"><div class="maps"><a class="pill" href="https://www.google.com/maps/search/?api=1&query=Trilha+do+Vale+da+Utopia" target="_blank" rel="noopener">Ver no Google Maps</a></div></div></details>
-    <details class="acc"><summary>Trilha do Costão do Santinho.</summary><div class="acc-body"><div class="maps"><a class="pill" href="https://www.google.com/maps/search/?api=1&query=Trilha+do+Cost%C3%A3o+do+Santinho" target="_blank" rel="noopener">Ver no Google Maps</a></div></div></details>
-    <details class="acc"><summary>Trilha da Praia do Gravatá.</summary><div class="acc-body"><div class="maps"><a class="pill" href="https://www.google.com/maps/search/?api=1&query=Trilha+da+Praia+do+Gravat%C3%A1" target="_blank" rel="noopener">Ver no Google Maps</a></div></div></details>
-    <details class="acc"><summary>O que levar na trilha.</summary><div class="acc-body"><ul class="check" data-list="trilha"></ul><button class="reset" data-reset="trilha">Desmarcar tudo</button></div></details>
+    <details class="acc"><summary>Trilha do Vale da Utopia (Palhoça)</summary><div class="acc-body"><div class="maps"><a class="pill" href="https://www.google.com/maps/search/?api=1&query=Trilha+do+Vale+da+Utopia" target="_blank" rel="noopener">Ver no Google Maps</a></div></div></details>
+    <details class="acc"><summary>Trilha do Costão do Santinho</summary><div class="acc-body"><div class="maps"><a class="pill" href="https://www.google.com/maps/search/?api=1&query=Trilha+do+Cost%C3%A3o+do+Santinho" target="_blank" rel="noopener">Ver no Google Maps</a></div></div></details>
+    <details class="acc"><summary>Trilha da Praia do Gravatá</summary><div class="acc-body"><div class="maps"><a class="pill" href="https://www.google.com/maps/search/?api=1&query=Trilha+da+Praia+do+Gravat%C3%A1" target="_blank" rel="noopener">Ver no Google Maps</a></div></div></details>
+    <details class="acc"><summary>O que levar na trilha</summary><div class="acc-body"><ul class="check" data-list="trilha"></ul><button class="reset" data-reset="trilha">Desmarcar tudo</button></div></details>
   </div>
   <div class="rain"><p><strong>Trilha com chuva, não dá!</strong> Veja a previsão do tempo antes de sair.</p><a class="pill solid" href="https://ciram.epagri.sc.gov.br/index.php/previsao-municipio/" target="_blank" rel="noopener">Previsão do tempo (Epagri/Ciram)</a></div>
-  <h3 class="h3">3 restaurantes que eu amo.</h3>
+  <h3 class="h3">3 restaurantes que eu amo!</h3>
   <div class="list">
-    <details class="acc"><summary>Artusi Ristorante.</summary><div class="acc-body"><dl class="rec"><dt>Entrada que eu amo</dt><dd>Burrata ou Gamberi GG impanati com panko</dd><dt>Principal que eu amo</dt><dd>Gnocchi di “Mandioquinha” Fonduta ou Risotto alla Pescatore</dd><dt>Sobremesa</dt><dd>Indico o gelato que fica pertinho, no Pátio Milano: a Officina Gelatiera Brasil. Qualquer sabor é incrível, mas eu amo o clássico Fiordilatte!</dd></dl><div class="maps"><a class="pill" href="https://www.google.com/maps/search/?api=1&query=Artusi+Ristorante+Florian%C3%B3polis" target="_blank" rel="noopener">Artusi no Maps</a><a class="pill" href="https://www.google.com/maps/search/?api=1&query=Officina+Gelatiera+P%C3%A1tio+Milano+Florian%C3%B3polis" target="_blank" rel="noopener">Gelato no Maps</a></div></div></details>
-    <details class="acc"><summary>Bonomi Restaurante.</summary><div class="acc-body"><dl class="rec"><dt>Entrada que eu amo</dt><dd>Tartar de carne</dd><dt>Principal que eu amo</dt><dd>Flat Iron Angus</dd><dt>Sobremesa</dt><dd>Admito que não provei nenhuma. Aceito indicações do que você amou!</dd></dl><div class="maps"><a class="pill" href="https://www.google.com/maps/search/?api=1&query=Bonomi+Restaurante+Florian%C3%B3polis" target="_blank" rel="noopener">Ver no Google Maps</a></div></div></details>
-    <details class="acc"><summary>Ostradamus (Ribeirão da Ilha).</summary><div class="acc-body"><dl class="rec"><dt>Entrada que eu amo</dt><dd>Ostras depuradas. Podem ser ao natural, mas sou fã das gratinadas!</dd><dt>Principal que eu amo</dt><dd>Lao e Lourdes</dd><dt>Sobremesa</dt><dd>Prefiro os doces do Café do Funga-Funga, bem em frente ao restaurante, do outro lado da rua. O pastel de belém e a tortinha de maçã têm o meu coração!</dd><dt>Dica bônus no Ribeirão</dt><dd>Sentar e apreciar a natureza perto desta árvore especial é uma experiência que recarrega.</dd></dl><div class="maps"><a class="pill" href="https://www.google.com/maps/search/?api=1&query=Ostradamus+Ribeir%C3%A3o+da+Ilha+Florian%C3%B3polis" target="_blank" rel="noopener">Ostradamus no Maps</a><a class="pill" href="https://share.google/W7oc3UYvCehTmz9gV" target="_blank" rel="noopener">Funga-Funga no Maps</a><a class="pill" href="https://share.google/wQnpmSxrXiQBQuwoU" target="_blank" rel="noopener">A árvore no Maps</a></div></div></details>
+    <details class="acc"><summary>Artusi Ristorante</summary><div class="acc-body"><dl class="rec"><dt>Entrada que eu amo</dt><dd>Burrata ou Gamberi GG impanati com panko</dd><dt>Principal que eu amo</dt><dd>Gnocchi di “Mandioquinha” Fonduta ou Risotto alla Pescatore</dd><dt>Sobremesa</dt><dd>Indico o gelato que fica pertinho, no Pátio Milano: a Officina Gelatiera Brasil. Qualquer sabor é incrível, mas eu amo o clássico Fiordilatte!</dd></dl><div class="maps"><a class="pill" href="https://www.google.com/maps/search/?api=1&query=Artusi+Ristorante+Florian%C3%B3polis" target="_blank" rel="noopener">Artusi no Maps</a><a class="pill" href="https://www.google.com/maps/search/?api=1&query=Officina+Gelatiera+P%C3%A1tio+Milano+Florian%C3%B3polis" target="_blank" rel="noopener">Gelato no Maps</a></div></div></details>
+    <details class="acc"><summary>Bonomi Restaurante</summary><div class="acc-body"><dl class="rec"><dt>Entrada que eu amo</dt><dd>Tartar de carne</dd><dt>Principal que eu amo</dt><dd>Flat Iron Angus</dd><dt>Sobremesa</dt><dd>Admito que não provei nenhuma. Aceito indicações do que você amou!</dd></dl><div class="maps"><a class="pill" href="https://www.google.com/maps/search/?api=1&query=Bonomi+Restaurante+Florian%C3%B3polis" target="_blank" rel="noopener">Ver no Google Maps</a></div></div></details>
+    <details class="acc"><summary>Ostradamus (Ribeirão da Ilha)</summary><div class="acc-body"><dl class="rec"><dt>Entrada que eu amo</dt><dd>Ostras depuradas. Podem ser ao natural, mas sou fã das gratinadas!</dd><dt>Principal que eu amo</dt><dd>Lao e Lourdes</dd><dt>Sobremesa</dt><dd>Prefiro os doces do Café do Funga-Funga, bem em frente ao restaurante, do outro lado da rua. O pastel de belém e a tortinha de maçã têm o meu coração!</dd><dt>Dica bônus no Ribeirão</dt><dd>Sentar e apreciar a natureza perto desta árvore especial é uma experiência que recarrega.</dd></dl><div class="maps"><a class="pill" href="https://www.google.com/maps/search/?api=1&query=Ostradamus+Ribeir%C3%A3o+da+Ilha+Florian%C3%B3polis" target="_blank" rel="noopener">Ostradamus no Maps</a><a class="pill" href="https://share.google/W7oc3UYvCehTmz9gV" target="_blank" rel="noopener">Funga-Funga no Maps</a><a class="pill" href="https://share.google/wQnpmSxrXiQBQuwoU" target="_blank" rel="noopener">A árvore no Maps</a></div></div></details>
   </div>
-  <h3 class="h3">3 bares que eu amo.</h3>
+  <h3 class="h3">3 bares que eu amo!</h3>
   <div class="list">
-    <details class="acc"><summary>Rabodigalo.</summary><div class="acc-body"><dl class="rec"><dt>Aperitivo que eu amo</dt><dd>Burrata e pomodoro</dd><dt>Drinks que eu amo</dt><dd>Verdejo e Strawberry Bliss</dd></dl><div class="maps"><a class="pill" href="https://www.google.com/maps/search/?api=1&query=Rabodigalo+Florian%C3%B3polis" target="_blank" rel="noopener">Ver no Google Maps</a></div></div></details>
-    <details class="acc"><summary>Hangar T6.</summary><div class="acc-body"><dl class="rec"><dt>Drinks</dt><dd>Aqui eu sempre fui nos clássicos: caipirinha e pisco sour.</dd><dt>Entrada</dt><dd>Ainda não provei nenhuma. Aceito sugestões se você provou e aprovou!</dd></dl><div class="maps"><a class="pill" href="https://www.google.com/maps/search/?api=1&query=Hangar+T6+Florian%C3%B3polis" target="_blank" rel="noopener">Ver no Google Maps</a></div></div></details>
-    <details class="acc"><summary>Berlin.</summary><div class="acc-body"><dl class="rec"><dt>Entrada</dt><dd>Arancini com provolone ou iscas de filé ao vinho</dd><dt>Principal</dt><dd>Rouleau de filé mignon</dd><dt>Sobremesa</dt><dd>Sorvete de capim-limão</dd></dl><div class="maps"><a class="pill" href="https://www.google.com/maps/search/?api=1&query=Berlin+Floripa+Florian%C3%B3polis" target="_blank" rel="noopener">Ver no Google Maps</a></div></div></details>
+    <details class="acc"><summary>Rabodigalo</summary><div class="acc-body"><dl class="rec"><dt>Aperitivo que eu amo</dt><dd>Burrata e pomodoro</dd><dt>Drinks que eu amo</dt><dd>Verdejo e Strawberry Bliss</dd></dl><div class="maps"><a class="pill" href="https://www.google.com/maps/search/?api=1&query=Rabodigalo+Florian%C3%B3polis" target="_blank" rel="noopener">Ver no Google Maps</a></div></div></details>
+    <details class="acc"><summary>Hangar T6</summary><div class="acc-body"><dl class="rec"><dt>Drinks</dt><dd>Aqui eu sempre fui nos clássicos: caipirinha e pisco sour.</dd><dt>Entrada</dt><dd>Ainda não provei nenhuma. Aceito sugestões se você provou e aprovou!</dd></dl><div class="maps"><a class="pill" href="https://www.google.com/maps/search/?api=1&query=Hangar+T6+Florian%C3%B3polis" target="_blank" rel="noopener">Ver no Google Maps</a></div></div></details>
+    <details class="acc"><summary>Berlin</summary><div class="acc-body"><dl class="rec"><dt>Entrada</dt><dd>Arancini com provolone ou iscas de filé ao vinho</dd><dt>Principal</dt><dd>Rouleau de filé mignon</dd><dt>Sobremesa</dt><dd>Sorvete de capim-limão</dd></dl><div class="maps"><a class="pill" href="https://www.google.com/maps/search/?api=1&query=Berlin+Floripa+Florian%C3%B3polis" target="_blank" rel="noopener">Ver no Google Maps</a></div></div></details>
   </div>
-  <h3 class="h3">Dica bônus: arte.</h3>
+  <h3 class="h3">Dica bônus: arte!</h3>
   <p class="small">Sou apaixonada por exposições de arte e museus, então aqui vão os meus favoritos de Floripa.</p>
   <div class="list">
-    <details class="acc"><summary>Espaço Cultural Badesc.</summary><div class="acc-body"><p class="small" style="margin:0 0 12px">No Centro, na Rua Visconde de Ouro Preto. Entrada gratuita.</p><div class="maps"><a class="pill" href="https://www.google.com/maps/search/?api=1&query=Funda%C3%A7%C3%A3o+Cultural+Badesc+Florian%C3%B3polis" target="_blank" rel="noopener">Ver no Google Maps</a></div></div></details>
-    <details class="acc"><summary>Museu Victor Meirelles.</summary><div class="acc-body"><p class="small" style="margin:0 0 12px">Casa onde viveu o pintor, no Centro. Entrada gratuita.</p><div class="maps"><a class="pill" href="https://www.google.com/maps/search/?api=1&query=Museu+Victor+Meirelles+Florian%C3%B3polis" target="_blank" rel="noopener">Ver no Google Maps</a></div></div></details>
-    <details class="acc"><summary>Museu de Arte de Santa Catarina (MASC).</summary><div class="acc-body"><p class="small" style="margin:0 0 12px">Dentro do Centro Integrado de Cultura (CIC).</p><p class="small" style="margin:0 0 12px"><strong>Fique de olho na data:</strong> as mostras do CIC não abrem em 24, 25 e 31 de dezembro nem em 1º de janeiro.</p><div class="maps"><a class="pill" href="https://www.google.com/maps/search/?api=1&query=Museu+de+Arte+de+Santa+Catarina+MASC+Florian%C3%B3polis" target="_blank" rel="noopener">Ver no Google Maps</a></div></div></details>
+    <details class="acc"><summary>Espaço Cultural Badesc</summary><div class="acc-body"><p class="small" style="margin:0 0 12px">No Centro, na Rua Visconde de Ouro Preto. Entrada gratuita.</p><div class="maps"><a class="pill" href="https://www.google.com/maps/search/?api=1&query=Funda%C3%A7%C3%A3o+Cultural+Badesc+Florian%C3%B3polis" target="_blank" rel="noopener">Ver no Google Maps</a></div></div></details>
+    <details class="acc"><summary>Museu Victor Meirelles</summary><div class="acc-body"><p class="small" style="margin:0 0 12px">Casa onde viveu o pintor, no Centro. Entrada gratuita.</p><div class="maps"><a class="pill" href="https://www.google.com/maps/search/?api=1&query=Museu+Victor+Meirelles+Florian%C3%B3polis" target="_blank" rel="noopener">Ver no Google Maps</a></div></div></details>
+    <details class="acc"><summary>Museu de Arte de Santa Catarina (MASC)</summary><div class="acc-body"><p class="small" style="margin:0 0 12px">Dentro do Centro Integrado de Cultura (CIC).</p><p class="small" style="margin:0 0 12px"><strong>Fique de olho na data:</strong> as mostras do CIC não abrem em 24, 25 e 31 de dezembro nem em 1º de janeiro.</p><div class="maps"><a class="pill" href="https://www.google.com/maps/search/?api=1&query=Museu+de+Arte+de+Santa+Catarina+MASC+Florian%C3%B3polis" target="_blank" rel="noopener">Ver no Google Maps</a></div></div></details>
   </div>
-  <p class="note">Cardápios e horários mudam. Confira no Instagram ou no Maps antes de ir.</p>
+  <p class="note">Cardápios e horários mudam. Confira no Instagram ou no Maps antes de ir. É só clicar no link aqui mesmo!</p>
 </div></section>
 
-<section><div class="in">
-  <h2>As listas.</h2>
-  <div class="sub"><p>Para quem vai viajar ou só está fazendo as malas para a casa de praia.</p></div>
-  <div class="list">
-    <details class="acc"><summary>Antes de sair de casa.</summary><div class="acc-body">
-      <ul class="check" data-list="antes"></ul>
-      <p class="note intl-only" style="margin:14px 0 4px"><strong>Viagem internacional</strong></p>
-      <ul class="check intl-only" data-list="docs"></ul>
-      <button class="reset" data-reset="antes">Desmarcar tudo</button></div></details>
-    <details class="acc"><summary>A mala.</summary><div class="acc-body">
-      <div class="tabs" role="tablist" style="margin-bottom:10px">
-        <button class="pill tab" role="tab" aria-selected="true" data-tab="casa">Casa de praia</button>
-        <button class="pill tab" role="tab" aria-selected="false" data-tab="praia">Praia</button>
-        <button class="pill tab" role="tab" aria-selected="false" data-tab="frio">Frio</button>
-        <button class="pill tab" role="tab" aria-selected="false" data-tab="criancas">Com crianças</button>
-      </div>
-      <ul class="check" data-list="casa"></ul>
-      <ul class="check hidden" data-list="praia"></ul>
-      <ul class="check hidden" data-list="frio"></ul>
-      <ul class="check hidden" data-list="criancas"></ul>
-      <button class="reset" data-reset="mala">Desmarcar tudo</button></div></details>
-  </div>
-  <p class="note">O que você marcar fica salvo neste celular e neste navegador. Se limpar o histórico ou trocar de aparelho, as marcações somem.</p>
-  <p class="small">Não usa IA? O ChatGPT funciona no navegador, grátis: <a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a>. Ou baixe o app: <a href="https://apps.apple.com/app/chatgpt/id6448311069" target="_blank" rel="noopener">iPhone</a> · <a href="https://play.google.com/store/apps/details?id=com.openai.chatgpt" target="_blank" rel="noopener">Android</a>.</p>
-  <p class="small">As respostas são geradas pela IA que você escolher, não por esta página. Confira horários, preços e endereços no Google Maps ou no site oficial antes de ir.</p>
-</div></section>
+
 
 <footer><div class="in">
-  <h2>Boas férias.</h2>
-  <p>É assim que eu uso IA para facilitar a rotina das clínicas. Que as suas férias sejam leves. Boas festas!</p>
-  <a class="pill" href="https://wa.me/5548996233765?text=Oi%2C%20Marcella%21%20Recebi%20o%20seu%20assistente%20de%20viagem." target="_blank" rel="noopener">Marcella Di Pietro · WhatsApp (48) 99623-3765</a>
+  <h2>Boas férias!</h2>
+  <p>Este presente foi feito com carinho para facilitar suas férias. Afinal, esse é o meu trabalho. Um feliz Natal e um próspero Ano-Novo!</p>
+  <a class="pill" href="https://wa.me/5548996233765?text=Oi%2C%20Marcella%21%20Recebi%20o%20seu%20assistente%20de%20f%C3%A9rias." target="_blank" rel="noopener">Marcella Di Pietro · WhatsApp (48) 99623-3765</a>
 </div></footer>
 
 <div class="toast" id="toast"></div>
@@ -252,11 +289,11 @@ var VIAGEM = [
  ["Antes de ir", ["brasil"], function(d){return "Vou viajar para "+d.cidade+" "+d.periodo+", "+d.quemCom+". Me diga o que preciso saber antes de ir: clima esperado nessas datas, feriados ou eventos que lotam a cidade ou mudam horários, o que precisa ser reservado com antecedência, documentos exigidos para embarque (inclusive de crianças, se houver) e cuidados de segurança para turistas na região.";}],
  ["Chegar sem estresse", ["praia"], function(d){return "Vou "+d.saindo+"para a região de "+onde(d)+", "+d.periodo+". Qual o melhor dia e horário para sair e pegar menos trânsito, considerando fins de semana e feriados de fim de ano? Diga também como costuma ser o trânsito e o estacionamento na região nessa época e se há alguma obra ou bloqueio de via anunciado.";}],
  ["Seu roteiro, dia a dia", ALL, function(d){return "Monte um roteiro dia a dia para "+d.cidade+" "+d.periodo+", para "+d.quem+", orçamento "+d.orc+". Vou ficar na região de "+d.hotel+". Agrupe os passeios por região para evitar deslocamentos longos, sugira o melhor horário de cada um e marque quais precisam de ingresso ou reserva com antecedência."+d.gostosTxt;}],
- ["Onde comer perto de você", ALL, function(d){return "Vou ficar na região de "+onde(d)+". Me indique os 3 melhores restaurantes perto daqui para "+d.quem+", orçamento "+d.orc+"."+d.gostosTxt+" Para cada um: tipo de comida, faixa de preço por pessoa, distância e tempo estimado a pé e de carro ou transporte público, se precisa de reserva e como reservar, e um link do Google Maps com a rota saindo daqui neste formato: "+maps(d.hotel);}],
- ["Praias perto de você", ["praia"], function(d){return "Vou ficar na região de "+onde(d)+", "+d.periodo+", "+d.quemCom+". Quais são as 5 melhores praias perto daqui para esse grupo? Para cada uma: condição do mar (se é boa para crianças ou para quem não nada bem), estrutura (salva-vidas, banheiro, quiosques), estacionamento, melhor horário para chegar e se ela aparece como própria para banho no relatório de balneabilidade mais recente do órgão ambiental do estado. Inclua o link do Google Maps com a rota saindo daqui neste formato: "+maps(d.hotel);}],
+ ["Onde comer perto de você", ALL, function(d){return "Vou ficar na região de "+onde(d)+". Me indique os 3 melhores restaurantes perto daqui para "+d.quem+", orçamento "+d.orc+"."+d.gostosTxt+" Para cada um: tipo de comida, faixa de preço por pessoa, distância e tempo estimado a pé e de carro ou transporte público, se precisa de reserva e como reservar, e um link do Google Maps com a rota saindo daqui neste formato: "+maps(onde(d));}],
+ ["Praias perto de você", ["praia"], function(d){return "Vou ficar na região de "+onde(d)+", "+d.periodo+", "+d.quemCom+". Quais são as 5 melhores praias perto daqui para esse grupo? Para cada uma: condição do mar (se é boa para crianças ou para quem não nada bem), estrutura (salva-vidas, banheiro, quiosques), estacionamento, melhor horário para chegar e se ela aparece como própria para banho no relatório de balneabilidade mais recente do órgão ambiental do estado. Inclua o link do Google Maps com a rota saindo daqui neste formato: "+maps(onde(d));}],
  ["Mercado e delivery", ["praia"], function(d){return "Vou ficar na região de "+onde(d)+", "+d.periodo+". Me indique os mercados, padarias, peixarias e farmácias mais próximos, com horário de funcionamento (inclusive no Natal e no Ano-Novo, se cair nas datas), e os aplicativos de delivery de comida e de mercado que atendem esse endereço. Coloque o link do Google Maps de cada lugar.";}],
- ["Um respiro na natureza", ALL, function(d){return "Quais são os 3 melhores lugares de natureza (parques, praias, trilhas, mirantes) em "+d.cidade+" ou num raio de até 2 horas, para "+d.quem+", "+d.periodo+"? Para cada um: como chegar saindo de "+d.hotel+", tempo de deslocamento, custo de entrada, melhor horário, nível de dificuldade e o que levar. Inclua um link do Google Maps com a rota saindo daqui neste formato: "+maps(d.hotel);}],
- ["Compras sem perder tempo", ALL, function(d){return "Quais são os 3 melhores lugares para fazer compras em "+d.cidade+", orçamento "+d.orc+"? Separe por tipo (lembranças e produtos locais, feira ou mercado de rua, shopping ou outlet). Para cada um: o que vale a pena comprar lá, faixa de preço, dias e horários de funcionamento, distância de "+d.hotel+" e um link do Google Maps com a rota neste formato: "+maps(d.hotel)+(d.tipo==="intl"?" Diga também a regra de reembolso de imposto para turistas (tax free), se existir no país, e o limite da cota de compras para voltar ao Brasil.":"");}],
+ ["Um respiro na natureza", ALL, function(d){return "Quais são os 3 melhores lugares de natureza (parques, praias, trilhas, mirantes) em "+d.cidade+" ou num raio de até 2 horas, para "+d.quem+", "+d.periodo+"? Para cada um: como chegar saindo de "+d.hotel+", tempo de deslocamento, custo de entrada, melhor horário, nível de dificuldade e o que levar. Inclua um link do Google Maps com a rota saindo daqui neste formato: "+maps(onde(d));}],
+ ["Compras sem perder tempo", ALL, function(d){return "Quais são os 3 melhores lugares para fazer compras em "+d.cidade+", orçamento "+d.orc+"? Separe por tipo (lembranças e produtos locais, feira ou mercado de rua, shopping ou outlet). Para cada um: o que vale a pena comprar lá, faixa de preço, dias e horários de funcionamento, distância de "+d.hotel+" e um link do Google Maps com a rota neste formato: "+maps(onde(d))+(d.tipo==="intl"?" Diga também a regra de reembolso de imposto para turistas (tax free), se existir no país, e o limite da cota de compras para voltar ao Brasil.":"");}],
  ["Do aeroporto até onde você vai ficar", ["brasil","intl"], function(d){return "Chego em "+d.cidade+" em "+d.ida+". Compare as formas de ir do aeroporto principal até a região de "+d.hotel+": táxi, aplicativo, transfer e transporte público. Para cada uma: preço estimado, tempo, onde pegar dentro do aeroporto e cuidados com golpes comuns para turistas. Faça o mesmo para a volta em "+d.volta+".";}],
  ["Se chover", ALL, function(d){return "Se chover em algum dia "+d.periodo+" em "+d.cidade+", quais são as 5 melhores atividades cobertas para "+d.quem+", orçamento "+d.orc+"? Para cada uma: preço, horário, se precisa de ingresso antecipado e distância de "+d.hotel+"."+(d.tipo==="praia"?" Inclua também 3 ideias para fazer dentro de casa com esse grupo.":"");}],
  ["Para se virar no idioma", ["intl"], function(d){return "Vou para "+d.cidade+". Me passe as 20 frases mais úteis no idioma local, com a pronúncia escrita do jeito que um brasileiro lê, para: restaurante (pedir, alergia, conta), transporte, compras, emergência médica e farmácia. Se o idioma for português, me passe as palavras e expressões locais que um brasileiro pode não entender.";}]
@@ -273,7 +310,9 @@ var IMPREV = [
 
 var LISTS = {
  antes:["Plantas regadas e alguém combinado para cuidar","Pet com hospedagem ou cuidador combinado","Geladeira sem nada que estrague","Lixo para fora","Aparelhos fora da tomada","Registro de gás fechado","Janelas e portas trancadas","Portaria ou vizinho avisados","Carregador, cabo e carregador portátil","Remédios de uso contínuo, com receita","Reservas salvas para ver sem internet"],
- docs:["Passaporte ou RG dentro da validade exigida pelo país","Visto, se o país exigir","Seguro-viagem contratado e número de atendimento anotado","Banco avisado da viagem e limite do cartão conferido","Chip internacional, eSIM ou roaming ativado","Adaptador de tomada","Cópia digital dos documentos no celular e no e-mail","Comprovante de vacina, se o país exigir"],
+ docs:["Banco avisado da viagem e limite do cartão conferido","Chip internacional, eSIM ou roaming ativado","Adaptador de tomada"],
+ docnac:["Documento oficial com foto (RG, CNH ou passaporte), físico ou digital","Crianças: certidão de nascimento ou RG","Menores de 16 anos sem os pais: autorização de viagem","CNH, se for dirigir ou alugar carro","Carteirinha do plano de saúde e cartão do SUS","Passagens e reservas salvas para ver sem internet"],
+ docintl:["Passaporte dentro da validade exigida pelo país (em alguns países da América do Sul, o RG basta)","Visto, se o país exigir","Seguro-viagem, com o número de atendimento anotado","Certificado Internacional de Vacinação, se o país exigir","Menores de 18 anos que não viajam com os dois pais: autorização de viagem","Passagem de volta e comprovante de hospedagem","Permissão Internacional para Dirigir, se for dirigir","Cópia digital dos documentos no celular e no e-mail"],
  casa:["Roupa de cama e banho (se a casa não tiver)","Compras do primeiro dia: café, água, pão, frutas, algo para o jantar","Papel higiênico, detergente e sacos de lixo","Guarda-sol, cadeira e cooler","Protetor solar e repelente","Lanterna ou luz de emergência","Extensão e carregadores","Kit básico de primeiros socorros","Jogos ou livro para o dia de chuva"],
  praia:["Protetor solar","Chapéu ou boné","Óculos de sol","Roupa de banho (2)","Saída de praia","Chinelo","Repelente","Garrafa de água","Bolsa estanque para o celular"],
  frio:["Casaco impermeável","Segunda pele","Gorro","Luvas","Cachecol","Meias grossas","Sapato fechado confortável","Hidratante e protetor labial"],
@@ -341,7 +380,6 @@ var LBL={praia:["Para onde você vai","Ex.: Florianópolis","Ex.: Jurerê"],bras
 function setTipo(t){state.tipo=t;save(state);
   document.querySelectorAll("[data-tipo]").forEach(function(x){x.setAttribute("aria-selected",x.dataset.tipo===t?"true":"false")});
   document.getElementById("lcidade").textContent=LBL[t][0];document.getElementById("cidade").placeholder=LBL[t][1];document.getElementById("hotel").placeholder=LBL[t][2];
-  document.querySelectorAll(".intl-only").forEach(function(x){x.classList.toggle("hidden",t!=="intl")});
   if(!document.getElementById("out").classList.contains("hidden"))render(false);
 }
 document.querySelectorAll("[data-tipo]").forEach(function(b){b.onclick=function(){setTipo(b.dataset.tipo)}});
@@ -358,7 +396,7 @@ Object.keys(LISTS).forEach(function(k){
   });
 });
 document.querySelectorAll("[data-reset]").forEach(function(b){b.onclick=function(){
-  var keys=b.dataset.reset==="mala"?["casa","praia","frio","criancas"]:(b.dataset.reset==="trilha"?["trilha"]:["antes","docs"]);
+  var keys=b.dataset.reset.split(",");
   keys.forEach(function(k){document.querySelectorAll('[data-list="'+k+'"] input').forEach(function(cb,i){cb.checked=false;state.checks[k+"-"+i]=false})});save(state);
 }});
 document.querySelectorAll("[data-tab]").forEach(function(t){t.onclick=function(){
