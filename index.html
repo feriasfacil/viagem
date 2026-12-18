@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ivory:#FFF2D8;--ink:#14442E;--blue:#2F64A0;--sky:#3F7AB6;--green:#14442E;--vanilla:#F7E080;--line:rgba(20,68,46,.22);--muted:#4d6a5a}
+:root{--ivory:#FFFBE9;--ink:#14442E;--blue:#2F64A0;--sky:#3F7AB6;--green:#14442E;--vanilla:#F7E080;--line:rgba(20,68,46,.22);--muted:#4d6a5a}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ivory);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -144,6 +144,11 @@ input,select{border-radius:4px;background:#fff}
 .go{background:var(--ink)!important;color:var(--vanilla)!important;border-color:var(--ink)!important;outline-color:var(--vanilla)!important}
 .ferias{background:var(--ivory);color:var(--blue);padding:48px 0 52px}.ferias h2{color:var(--blue)!important}.ferias p{font-size:16px;margin:14px 0 0;max-width:90%;color:var(--blue)}footer{padding:28px 0 34px}footer .assin{margin:0 0 14px;font-size:14px}
 footer{background:var(--ivory)!important;color:var(--blue)!important;padding:0 0 44px!important}footer .pill,.green footer .pill{background:var(--blue)!important;color:#fff!important;border-color:var(--blue)!important;outline-color:#fff!important}.ferias{padding-bottom:28px!important}
+
+/* 18/12 ajustes */
+.trilha-acc>summary{color:var(--vanilla)!important}
+.vanilla .actions .copy{background:var(--ink)!important;color:var(--vanilla)!important;border-color:var(--ink)!important;outline-color:var(--vanilla)!important}
+.go{background:var(--blue)!important;color:#fff!important;border-color:var(--blue)!important;outline-color:#fff!important}
 </style>
 </head>
 <body>
@@ -252,7 +257,7 @@ footer{background:var(--ivory)!important;color:var(--blue)!important;padding:0 0
     <details class="acc"><summary>Trilha do Vale da Utopia (Palhoça).</summary><div class="acc-body"><div class="maps"><a class="pill" href="https://www.google.com/maps/search/?api=1&query=Trilha+do+Vale+da+Utopia" target="_blank" rel="noopener">Ver no Google Maps</a></div></div></details>
     <details class="acc"><summary>Trilha do Costão do Santinho.</summary><div class="acc-body"><div class="maps"><a class="pill" href="https://www.google.com/maps/search/?api=1&query=Trilha+do+Cost%C3%A3o+do+Santinho" target="_blank" rel="noopener">Ver no Google Maps</a></div></div></details>
     <details class="acc"><summary>Trilha da Praia do Gravatá.</summary><div class="acc-body"><div class="maps"><a class="pill" href="https://www.google.com/maps/search/?api=1&query=Trilha+da+Praia+do+Gravat%C3%A1" target="_blank" rel="noopener">Ver no Google Maps</a></div></div></details>
-    <details class="acc"><summary>O que levar na trilha.</summary><div class="acc-body"><ul class="check" data-list="trilha"></ul><button class="reset" data-reset="trilha">Desmarcar tudo</button></div></details>
+    <details class="acc trilha-acc"><summary>O que levar na trilha.</summary><div class="acc-body"><ul class="check" data-list="trilha"></ul><button class="reset" data-reset="trilha">Desmarcar tudo</button></div></details>
   </div>
   <div class="rain"><p><strong>Trilha com chuva, não dá!</strong> Veja a previsão do tempo antes de sair.</p><a class="pill solid" href="https://ciram.epagri.sc.gov.br/index.php/previsao-municipio/" target="_blank" rel="noopener">Previsão do tempo (Epagri/Ciram)</a></div>
   <h3 class="h3">3 restaurantes que eu amo!</h3>
